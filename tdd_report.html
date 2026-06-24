@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>TDD REST API — Test Results</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f172a; color: #e2e8f0; padding: 2rem; }
+    h1 { font-size: 1.75rem; margin-bottom: 0.5rem; color: #38bdf8; }
+    .subtitle { color: #94a3b8; margin-bottom: 2rem; }
+    .phase { display: flex; gap: 1rem; margin-bottom: 2rem; }
+    .card { flex: 1; border-radius: 12px; padding: 1.25rem; border: 1px solid #334155; }
+    .red { background: #450a0a; border-color: #ef4444; }
+    .green { background: #052e16; border-color: #22c55e; }
+    .card h2 { font-size: 1rem; margin-bottom: 0.75rem; }
+    .card p { font-size: 0.875rem; color: #cbd5e1; line-height: 1.5; }
+    .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; margin-bottom: 0.5rem; }
+    .badge-red { background: #ef4444; color: white; }
+    .badge-green { background: #22c55e; color: white; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.875rem; }
+    th, td { text-align: left; padding: 0.6rem 1rem; border-bottom: 1px solid #334155; }
+    th { background: #1e293b; color: #94a3b8; font-weight: 600; }
+    tr:hover td { background: #1e293b; }
+    .pass { color: #4ade80; font-weight: 600; }
+    .summary { background: #1e293b; border-radius: 12px; padding: 1.25rem; margin-top: 1.5rem; border: 1px solid #334155; }
+    .summary strong { color: #4ade80; font-size: 1.25rem; }
+    .endpoints { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1rem; }
+    .endpoint { background: #1e293b; padding: 0.5rem 1rem; border-radius: 8px; display: flex; justify-content: space-between; }
+    .endpoint code { color: #38bdf8; }
+    .count { color: #fbbf24; }
+    .prompt { background: #1e293b; border-left: 3px solid #a78bfa; padding: 1rem; margin: 1rem 0; border-radius: 0 8px 8px 0; font-family: monospace; font-size: 0.8rem; color: #c4b5fd; }
+  </style>
+</head>
+<body>
+  <h1>🧪 TDD Sample REST API — Python + FastAPI</h1>
+  <p class="subtitle">Test-Driven Development with Prompt Engineering</p>
+
+  <div class="phase">
+    <div class="card red">
+      <span class="badge badge-red">RED</span>
+      <h2>Step 1 — Write Tests First</h2>
+      <p>21 pytest tests written before any implementation. Initial run failed with <code>ModuleNotFoundError: app.main</code></p>
+      <div class="prompt">Prompt: "Write failing pytest tests for a JSONPlaceholder REST API with /posts (100), /comments (500), /albums (100), /photos (5000), /todos (200), /users (10)"</div>
+    </div>
+    <div class="card green">
+      <span class="badge badge-green">GREEN</span>
+      <h2>Step 2 — Minimal Implementation</h2>
+      <p>Implemented FastAPI routes in app/main.py and seed data in app/data.py until all tests pass.</p>
+      <div class="prompt">Prompt: "Implement FastAPI endpoints to make all 21 tests pass with correct resource counts"</div>
+    </div>
+  </div>
+
+  <h2 style="margin-bottom:0.5rem;">API Endpoints</h2>
+  <div class="endpoints">
+    <div class="endpoint"><code>/posts</code><span class="count">100 posts</span></div>
+    <div class="endpoint"><code>/comments</code><span class="count">500 comments</span></div>
+    <div class="endpoint"><code>/albums</code><span class="count">100 albums</span></div>
+    <div class="endpoint"><code>/photos</code><span class="count">5000 photos</span></div>
+    <div class="endpoint"><code>/todos</code><span class="count">200 todos</span></div>
+    <div class="endpoint"><code>/users</code><span class="count">10 users</span></div>
+  </div>
+
+  <table>
+    <thead><tr><th>Test</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>test_list_endpoint_returns_expected_count[/posts-100]</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_list_endpoint_returns_expected_count[/comments-500]</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_list_endpoint_returns_expected_count[/albums-100]</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_list_endpoint_returns_expected_count[/photos-5000]</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_list_endpoint_returns_expected_count[/todos-200]</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_list_endpoint_returns_expected_count[/users-10]</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_get_by_id_returns_item (×6 endpoints)</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_get_by_id_not_found (×6 endpoints)</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_posts_have_required_fields</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_users_have_required_fields</td><td class="pass">PASSED</td></tr>
+      <tr><td>test_root_lists_resources</td><td class="pass">PASSED</td></tr>
+    </tbody>
+  </table>
+
+  <div class="summary">
+    <strong>21 passed</strong> in 0.71s — All TDD tests green ✅
+  </div>
+</body>
+</html>
